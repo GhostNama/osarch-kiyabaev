@@ -25,3 +25,7 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Bandit passwords — never commit (lab 8)
+bandit-pass*.txt
+**/bandit-pass*.txt
