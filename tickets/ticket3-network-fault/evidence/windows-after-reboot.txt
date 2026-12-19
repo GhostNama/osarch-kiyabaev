@@ -1,0 +1,29 @@
+# Proves: after shutdown /r /t 0 (System Boot Time 12:09 AM, command run 12:10 AM) the DNS server is 192.168.21.2 again, and internet + names work.
+# Command (CMD as administrator): (echo %date% %time% & systeminfo | findstr /C:"Boot Time" & ipconfig /all | findstr /C:"DNS Servers" & ping -n 2 8.8.8.8 & ping -n 2 google.com & nslookup google.com) > %USERPROFILE%\windows-after-reboot.txt 2>&1
+
+Sun 12/20/2026  0:10:29.30
+System Boot Time:              12/20/2026, 12:09:15 AM
+   DNS Servers . . . . . . . . . . . : 192.168.21.2
+
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=142ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=149ms TTL=128
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 142ms, Maximum = 149ms, Average = 145ms
+
+Pinging google.com [142.251.13.102] with 32 bytes of data:
+Reply from 142.251.13.102: bytes=32 time=92ms TTL=128
+Reply from 142.251.13.102: bytes=32 time=199ms TTL=128
+
+Ping statistics for 142.251.13.102:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 92ms, Maximum = 199ms, Average = 145ms
+Server:  UnKnown
+Address:  192.168.21.2
+
+Name:    google.com.localdomain
+Address:  142.251.110.100

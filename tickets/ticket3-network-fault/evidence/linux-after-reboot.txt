@@ -1,0 +1,21 @@
+# Proves: after sudo reboot (uptime 2 min) the default route comes back from /etc/netplan (proto static), and internet + DNS work.
+# Command: { date; uptime; ip route; ping -c 2 8.8.8.8; ping -c 2 google.com; } > ~/linux-after-reboot.txt 2>&1
+
+Sat Dec 19 05:54:45 PM UTC 2026
+ 17:54:45 up 2 min,  1 user,  load average: 0.03, 0.03, 0.00
+default via 192.168.21.2 dev ens33 proto static
+192.168.21.0/24 dev ens33 proto kernel scope link src 192.168.21.128
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=187 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=106 ms
+
+--- 8.8.8.8 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 106.470/146.834/187.199/40.364 ms
+PING google.com (142.251.13.101) 56(84) bytes of data.
+64 bytes from wt-in-f101.1e100.net (142.251.13.101): icmp_seq=1 ttl=128 time=160 ms
+64 bytes from wt-in-f101.1e100.net (142.251.13.101): icmp_seq=2 ttl=128 time=182 ms
+
+--- google.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 159.808/170.696/181.585/10.888 ms

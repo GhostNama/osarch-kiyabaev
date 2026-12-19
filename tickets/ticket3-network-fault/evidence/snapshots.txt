@@ -1,0 +1,15 @@
+# Proves: a snapshot "ticket3-clean" was taken on both VMs before the faults were created.
+# Source: grep -E 'displayName|numSnapshots' on the VMware .vmsd files
+
+lab01-ubuntu.vmsd
+snapshot.numSnapshots = "4"
+snapshot0.displayName = "Lab01 complete"
+snapshot1.displayName = "Snapshot 11.6"
+snapshot2.displayName = "before-lab6-memory"
+snapshot3.displayName = "ticket3-clean"
+
+lab02-win11.vmsd
+snapshot.numSnapshots = "3"
+snapshot0.displayName = "Snapshot 11.6"
+snapshot1.displayName = "before-lab6-memory"
+snapshot2.displayName = "ticket3-clean"
